@@ -1,0 +1,65 @@
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+public class MainActivity extends Activity {
+
+    EditText txtData1, txtData2;
+    Button add, sub, clear;
+    float num1, num2, result;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        add = (Button)findViewById(R.id.button1);
+        clear = (Button)findViewById(R.id.button2);
+        sub = (Button)findViewById(R.id.button3);
+
+        add.setOnClickListener(new OnClickListener() {
+            public void onClick(View v) {
+                calculate(true);
+            }
+        });
+
+        sub.setOnClickListener(new OnClickListener() {
+            public void onClick(View v) {
+                calculate(false);
+            }
+        });
+
+        clear.setOnClickListener(new OnClickListener() {
+            public void onClick(View v) {
+                txtData1.setText("");
+                txtData2.setText("");
+            }
+        });
+    }
+
+    void calculate(boolean addition) {
+        try {
+            txtData1 = (EditText)findViewById(R.id.edittext1);
+            txtData2 = (EditText)findViewById(R.id.edittext2);
+
+            num1 = Float.parseFloat(txtData1.getText().toString());
+            num2 = Float.parseFloat(txtData2.getText().toString());
+
+            if (addition)
+                result = num1 + num2;
+            else
+                result = num1 - num2;
+
+            Toast.makeText(this, "ANSWER: " + result,
+                    Toast.LENGTH_SHORT).show();
+
+        } catch (Exception e) {
+            Toast.makeText(this, "Enter valid numbers",
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+}
